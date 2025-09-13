@@ -1,22 +1,23 @@
 body {
   width: 30rem;
-  height: 35rem; /* Increased height for the text area */
+  height: auto; /* Auto height to fit content */
   background: orange;
+  padding-bottom: 15px;
 }
 
 #tab-list {
-  height: 15rem; /* Adjusted height */
+  height: 15rem; 
   overflow-y: auto;
   border: 1px solid black;
   padding: 5px;
   margin-bottom: 10px;
 }
 
-#output-container {
+#output-container, #download-container {
     margin-top: 10px;
 }
 
 #json-output {
     width: 95%;
-    height: 10rem; /* Text area height */
+    height: 10rem; 
 }

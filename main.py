@@ -1,7 +1,7 @@
 
 import json
 from pyodide.ffi import create_proxy
-from js import chrome, document
+from js import chrome, document, Blob, URL, Object
 
 def display_tabs(tabs):
     tab_list_div = document.getElementById("tab-list")
@@ -26,6 +26,10 @@ def display_tabs(tabs):
         tab_list_div.appendChild(container)
 
 def export_selected_tabs(e):
+    # Remove any existing download link
+    download_container = document.getElementById("download-container")
+    download_container.innerHTML = ""
+
     selected_tabs_data = []
     checkboxes = document.querySelectorAll("#tab-list input[type='checkbox']")
     
@@ -45,12 +49,26 @@ def export_selected_tabs(e):
                     "windowId": tab.windowId
                 })
         
+        # Clear text area if no tabs are selected
         if not selected_tabs_data:
             document.getElementById("json-output").value = ""
             return
         
         json_data = json.dumps(selected_tabs_data, indent=4)
+        
+        # Populate the text area
         document.getElementById("json-output").value = json_data
+        
+        # Create a download link
+        blob = Blob.new([json_data], {"type": "application/json"})
+        url = URL.createObjectURL(blob)
+        
+        download_link = document.createElement("a")
+        download_link.href = url
+        download_link.download = "selected_tabs.json"
+        download_link.textContent = "Click here to download your JSON file"
+        
+        download_container.appendChild(download_link)
 
     chrome.tabs.query({}, create_proxy(get_tabs_for_export))
 
